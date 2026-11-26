@@ -15,6 +15,148 @@
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Albert+Sans:wght@400;500;600;700&display=swap"
               rel="stylesheet">
         <link rel="stylesheet" href="assets/templatemo-633-celadon-style.css">
+
+        <style>
+            /* Almighty Creation internship certificate popup */
+            .internship-modal {
+                position: fixed;
+                inset: 0;
+                z-index: 99999;
+                display: grid;
+                place-items: center;
+                padding: 20px;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: opacity .25s ease, visibility .25s ease;
+            }
+            .internship-modal.is-visible {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            .internship-modal__backdrop {
+                position: absolute;
+                inset: 0;
+                background: rgba(12, 20, 17, .78);
+                backdrop-filter: blur(7px);
+                -webkit-backdrop-filter: blur(7px);
+            }
+            .internship-modal__dialog {
+                position: relative;
+                z-index: 1;
+                width: min(760px, 100%);
+                max-height: min(92vh, 980px);
+                overflow: auto;
+                padding: clamp(18px, 3vw, 30px);
+                border: 1px solid rgba(255,255,255,.65);
+                border-radius: 22px;
+                background: #fbfdfb;
+                box-shadow: 0 24px 90px rgba(0,0,0,.35);
+                text-align: center;
+                transform: translateY(18px) scale(.98);
+                transition: transform .25s ease;
+            }
+            .internship-modal.is-visible .internship-modal__dialog {
+                transform: translateY(0) scale(1);
+            }
+            .internship-modal__close {
+                position: sticky;
+                top: 0;
+                float: right;
+                z-index: 2;
+                display: grid;
+                place-items: center;
+                width: 40px;
+                height: 40px;
+                margin: -8px -8px 0 8px;
+                border: 0;
+                border-radius: 50%;
+                background: #e8f1eb;
+                color: #173d2b;
+                font-size: 28px;
+                line-height: 1;
+                cursor: pointer;
+            }
+            .internship-modal__close:hover {
+                background: #d6e8dc;
+            }
+            .internship-modal__eyebrow {
+                margin: 5px 42px 7px;
+                color: #287548;
+                font-size: .78rem;
+                font-weight: 700;
+                letter-spacing: .12em;
+                text-transform: uppercase;
+            }
+            .internship-modal__dialog h2 {
+                clear: both;
+                margin: 0;
+                color: #183b2b;
+                font-size: clamp(1.25rem, 3vw, 1.8rem);
+                line-height: 1.25;
+            }
+            .internship-modal__subtitle {
+                margin: 9px 0 18px;
+                color: #52645a;
+                font-size: .94rem;
+                line-height: 1.5;
+            }
+            .internship-modal__image-link {
+                display: block;
+                overflow: hidden;
+                border: 1px solid #dce6df;
+                border-radius: 12px;
+                background: #fff;
+                line-height: 0;
+            }
+            .internship-modal__image {
+                display: block;
+                width: 100%;
+                max-height: 58vh;
+                object-fit: contain;
+                margin: 0 auto;
+            }
+            .internship-modal__footer {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                margin-top: 15px;
+                color: #53665a;
+                font-size: .84rem;
+            }
+            .internship-modal__footer a {
+                color: #176b3d;
+                font-weight: 700;
+                text-decoration: none;
+            }
+            .internship-modal__footer a:hover {
+                text-decoration: underline;
+            }
+            body.internship-modal-open {
+                overflow: hidden;
+            }
+            @media (max-width: 560px) {
+                .internship-modal { padding: 10px; }
+                .internship-modal__dialog {
+                    max-height: 94vh;
+                    padding: 16px 13px;
+                    border-radius: 16px;
+                }
+                .internship-modal__image { max-height: 61vh; }
+                .internship-modal__footer {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .internship-modal,
+                .internship-modal__dialog { transition: none; }
+            }
+        </style>
+
     </head>
     <body>
         <!-- Header -->
@@ -1114,6 +1256,42 @@
                     </div>
                 </div>
             </section>
+
+        <!-- Internship Certificate Welcome Popup -->
+        <div class="internship-modal" id="internshipModal" aria-hidden="true">
+            <div class="internship-modal__backdrop" data-close-internship-modal></div>
+            <section class="internship-modal__dialog"
+                     role="dialog"
+                     aria-modal="true"
+                     aria-labelledby="internshipModalTitle">
+                <button class="internship-modal__close"
+                        type="button"
+                        id="closeInternshipModal"
+                        aria-label="Close certificate popup">&times;</button>
+                <p class="internship-modal__eyebrow">Internship completed 🎉</p>
+                <h2 id="internshipModalTitle">My Web Development Internship Certificate</h2>
+                <p class="internship-modal__subtitle">
+                    Successfully completed a three-month internship at Almighty Creation, Kanpur.
+                </p>
+                <a class="internship-modal__image-link"
+                   href="images/internship-certificate.webp"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Open certificate image in a new tab">
+                    <img src="images/internship-certificate.webp"
+                         alt="Shivam Gupta's three-month Web Development internship completion certificate from Almighty Creation"
+                         class="internship-modal__image">
+                </a>
+                <div class="internship-modal__footer">
+                    <span>15 July 2026 – 14 October 2026</span>
+                    <a href="images/internship-certificate.webp"
+                       download="Shivam-Gupta-Almighty-Creation-internship-certificate.webp">
+                        View / Download Certificate ↗
+                    </a>
+                </div>
+            </section>
+        </div>
+
         </main>
 
         <!-- Footer -->
@@ -1153,5 +1331,50 @@
                 });
             }
         </script>
+
+        <script>
+            // Automatically show the internship certificate when the portfolio opens.
+            (function () {
+                const modal = document.getElementById('internshipModal');
+                const closeButton = document.getElementById('closeInternshipModal');
+                if (!modal || !closeButton) return;
+
+                let previousFocus = null;
+
+                function openInternshipModal() {
+                    previousFocus = document.activeElement;
+                    modal.classList.add('is-visible');
+                    modal.setAttribute('aria-hidden', 'false');
+                    document.body.classList.add('internship-modal-open');
+                    closeButton.focus();
+                }
+
+                function closeInternshipModal() {
+                    modal.classList.remove('is-visible');
+                    modal.setAttribute('aria-hidden', 'true');
+                    document.body.classList.remove('internship-modal-open');
+                    if (previousFocus && typeof previousFocus.focus === 'function') {
+                        previousFocus.focus();
+                    }
+                }
+
+                closeButton.addEventListener('click', closeInternshipModal);
+
+                modal.querySelectorAll('[data-close-internship-modal]').forEach(function (element) {
+                    element.addEventListener('click', closeInternshipModal);
+                });
+
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && modal.classList.contains('is-visible')) {
+                        closeInternshipModal();
+                    }
+                });
+
+                window.addEventListener('DOMContentLoaded', function () {
+                    window.setTimeout(openInternshipModal, 650);
+                });
+            })();
+        </script>
+
     </body>
 </html>
